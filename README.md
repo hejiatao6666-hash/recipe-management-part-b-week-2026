@@ -1,8 +1,30 @@
-# Recipe Management System: Part A
+# Recipe Management System: Part B Seven-Day Redevelopment
 
 Target framework: .NET 10. Test framework: xUnit.
 
-Repository: https://github.com/hejiatao6666-hash/recipe-management-part-a-2026
+Repository: https://github.com/hejiatao6666-hash/recipe-management-part-b-week-2026
+
+## Current Progress
+
+This separate project starts from the completed Part A version at `part-a-final-en`. The previously completed Part B project remains a separate version. This repository records a new redevelopment from 7 December 2026, following the student's confirmation that the instructor allowed an extension. It does not claim that the new work took place earlier.
+
+Day 1 implements only the LINQ title search. It matches partial titles using `StringComparison.OrdinalIgnoreCase`, returns each matching catalogue recipe once, and returns all recipes for null, empty or whitespace-only queries. Results are returned as a read-only list.
+
+The 56 Part A tests are retained. There are 11 new title-search cases covering case variations, partial matches, no match, title-only matching, blank queries, an empty catalogue and catalogue additions/removals. All 67 current test cases pass. Ingredient search, the protein report and the four saved-recipe methods retain their supplied placeholders. This is a development checkpoint, not a complete Part B submission.
+
+## Seven-Day Plan
+
+| Day | Date | Work | Status |
+| --- | --- | --- | --- |
+| 1 | 2026-12-07 | Verify the Part A baseline; implement LINQ title search and tests; establish this plan. | Completed |
+| 2 | 2026-12-08 | Implement case-insensitive ingredient search and duplicate-match tests. | Planned |
+| 3 | 2026-12-09 | Implement the highest-protein report and missing-data/count tests. | Planned |
+| 4 | 2026-12-10 | Implement saved recipes using a suitable standard collection and add tests. | Planned |
+| 5 | 2026-12-11 | Add an integrated Part B workflow and verify the supplied console menu. | Planned |
+| 6 | 2026-12-12 | Complete English Design.md, check complexity explanations and audit required cases. | Planned |
+| 7 | 2026-12-13 | Run final build/tests, verify a clean extraction, tag and push the final version, and package the ZIP with Git history. | Planned |
+
+Future rows are plans, not completed work. Each day's commit and push records work actually performed that day. The final schedule and late-submission acceptance are subject to the instructor's extension arrangements.
 
 ## Implementation Progress
 
@@ -40,7 +62,7 @@ Repository: https://github.com/hejiatao6666-hash/recipe-management-part-a-2026
 - Test interactions across the catalogue, shopping list, cooking plan, removal history and instruction queue.
 - Build all three projects with zero warnings and errors. Verify the console workflow using the supplied dataset of 670 recipes.
 
-All Part A requirements are implemented. Part B methods retain the supplied placeholders, and `Design.md` remains the template for Part B.
+All Part A requirements are implemented. The title-search method is implemented in Day 1; other Part B methods retain the supplied placeholders. `Design.md` remains the template until the design-writing stage.
 
 ## Development Checkpoints
 
@@ -58,6 +80,7 @@ Earlier commit messages are retained in their original language. The summaries a
 - `RecipeManagement.Application`: the supplied console application; references Core.
 - `RecipeManagement.Core`: the supplied models, loader and interface, together with the Part A implementation of `RecipeManager`.
 - `RecipeManagement.Tests`: xUnit tests; references Core.
+- `RecipeManagement.Tests/RecipeManagerPartBTests.cs`: tests for Part B methods completed in this redevelopment.
 - `data/recipes.json`: the supplied recipe dataset.
 - `Design.md`: the Part B design template.
 
@@ -85,14 +108,19 @@ dotnet test -p:_MSTestEnableParentProcessQuery=false
 
 Generated `bin`, `obj`, test results and temporary IDE files are excluded from Git.
 
-## Submission Version and Git History
+## Development Version and Git History
 
-The English submission version is identified by the `part-a-final-en` tag. The repository retains the development commits from 5 to 8 November 2026. After extracting the submission ZIP, run these commands from the project root:
+The Part A baseline is identified by `part-a-final-en`. Day 1 is marked by `week-day-1`. The inherited November commits belong to Part A. To inspect the new redevelopment only, run:
 
 ```powershell
 git log --oneline --date=iso-strict --format="%h %ad %s"
-git show part-a-final-en --stat
+git log part-a-final-en..HEAD --oneline
+git show week-day-1 --stat
 ```
 
-The ZIP includes the hidden `.git` directory, source files, project files, tests and data. It excludes `bin` and `obj`. Commit history is also available through the Commits link on the GitHub repository page.
+Final submission packaging is planned for Day 7. The final ZIP should include the hidden `.git` directory, source files, project files, tests, data, English documentation and repository links, excluding `bin` and `obj`. No final ZIP for this redevelopment has been produced yet.
+
+## AI Acknowledgement
+
+I used OpenAI Codex to help interpret requirements, implement the Day 1 title search, write its tests and edit the English documentation. This statement records the assistance actually provided; future planned work has not yet been completed.
 
