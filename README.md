@@ -1,4 +1,4 @@
-# Recipe Management System: Part B Seven-Day Redevelopment
+# Recipe Management System: Part B Three-Day Redevelopment
 
 Target framework: .NET 10. Test framework: xUnit.
 
@@ -12,17 +12,13 @@ Day 1 implements only the LINQ title search. It matches partial titles using `St
 
 The 56 Part A tests are retained. There are 11 new title-search cases covering case variations, partial matches, no match, title-only matching, blank queries, an empty catalogue and catalogue additions/removals. All 67 current test cases pass. Ingredient search, the protein report and the four saved-recipe methods retain their supplied placeholders. This is a development checkpoint, not a complete Part B submission.
 
-## Seven-Day Plan
+## Three-Day Plan
 
 | Day | Date | Work | Status |
 | --- | --- | --- | --- |
 | 1 | 2026-12-07 | Verify the Part A baseline; implement LINQ title search and tests; establish this plan. | Completed |
-| 2 | 2026-12-08 | Implement case-insensitive ingredient search and duplicate-match tests. | Planned |
-| 3 | 2026-12-09 | Implement the highest-protein report and missing-data/count tests. | Planned |
-| 4 | 2026-12-10 | Implement saved recipes using a suitable standard collection and add tests. | Planned |
-| 5 | 2026-12-11 | Add an integrated Part B workflow and verify the supplied console menu. | Planned |
-| 6 | 2026-12-12 | Complete English Design.md, check complexity explanations and audit required cases. | Planned |
-| 7 | 2026-12-13 | Run final build/tests, verify a clean extraction, tag and push the final version, and package the ZIP with Git history. | Planned |
+| 2 | 2026-12-08 | Implement ingredient search, the highest-protein report and saved recipes; add tests for matching, duplicates, missing data, counts and membership. | Planned |
+| 3 | 2026-12-09 | Complete the integrated workflow, console verification and English Design.md; audit required cases, run final build/tests, verify a clean extraction, tag and push the final version, and package the ZIP with Git history. | Planned |
 
 Future rows are plans, not completed work. Each day's commit and push records work actually performed that day. The final schedule and late-submission acceptance are subject to the instructor's extension arrangements.
 
@@ -118,7 +114,7 @@ git log part-a-final-en..HEAD --oneline
 git show week-day-1 --stat
 ```
 
-Final submission packaging is planned for Day 7. The final ZIP should include the hidden `.git` directory, source files, project files, tests, data, English documentation and repository links, excluding `bin` and `obj`. No final ZIP for this redevelopment has been produced yet.
+Final submission packaging is planned for Day 3, 9 December 2026. The final ZIP should include the hidden `.git` directory, source files, project files, tests, data, English documentation and repository links, excluding `bin` and `obj`. No final ZIP for this redevelopment has been produced yet.
 
 ## AI Acknowledgement
 
