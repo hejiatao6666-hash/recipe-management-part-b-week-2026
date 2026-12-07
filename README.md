@@ -1,4 +1,4 @@
-# Recipe Management System: Part B Three-Day Redevelopment
+# Recipe Management System: Part B Redevelopment
 
 Target framework: .NET 10. Test framework: xUnit.
 
@@ -8,19 +8,20 @@ Repository: https://github.com/hejiatao6666-hash/recipe-management-part-b-week-2
 
 This separate project starts from the completed Part A version at `part-a-final-en`. The previously completed Part B project remains a separate version. This repository records a new redevelopment from 7 December 2026, following the student's confirmation that the instructor allowed an extension. It does not claim that the new work took place earlier.
 
-Day 1 implements only the LINQ title search. It matches partial titles using `StringComparison.OrdinalIgnoreCase`, returns each matching catalogue recipe once, and returns all recipes for null, empty or whitespace-only queries. Results are returned as a read-only list.
+The first checkpoint implemented the LINQ title search. The second checkpoint adds LINQ ingredient search over the original ingredient strings. Both searches match partial text using `StringComparison.OrdinalIgnoreCase`, return each matching catalogue recipe once, and return all recipes for null, empty or whitespace-only queries. Results are returned as read-only lists. Ingredient matching uses `Any` so that several matching ingredients do not duplicate a recipe in the result.
 
-The 56 Part A tests are retained. There are 11 new title-search cases covering case variations, partial matches, no match, title-only matching, blank queries, an empty catalogue and catalogue additions/removals. All 67 current test cases pass. Ingredient search, the protein report and the four saved-recipe methods retain their supplied placeholders. This is a development checkpoint, not a complete Part B submission.
+The 56 Part A tests and 11 title-search cases are retained. The second checkpoint adds 12 ingredient-search cases covering case variations, partial matches, no match, ingredient-only matching, duplicate matches, original-string preservation, blank queries, an empty catalogue and catalogue additions/removals. All 79 current test cases pass. The protein report and the four saved-recipe methods retain their supplied placeholders. This is a development checkpoint, not a complete Part B submission.
 
-## Three-Day Plan
+## Four Development Checkpoints
 
-| Day | Date | Work | Status |
+| Checkpoint | Date | Work | Status |
 | --- | --- | --- | --- |
-| 1 | 2026-12-07 | Verify the Part A baseline; implement LINQ title search and tests; establish this plan. | Completed |
-| 2 | 2026-12-08 | Implement ingredient search, the highest-protein report and saved recipes; add tests for matching, duplicates, missing data, counts and membership. | Planned |
-| 3 | 2026-12-09 | Complete the integrated workflow, console verification and English Design.md; audit required cases, run final build/tests, verify a clean extraction, tag and push the final version, and package the ZIP with Git history. | Planned |
+| 1 | 2026-12-07 | Verify the Part A baseline; implement LINQ title search and tests. | Completed in the previous session |
+| 2 | 2026-12-07 | Implement LINQ ingredient search and tests. | Completed |
+| 3 | 2026-12-07 | Implement the highest-protein report and saved recipes; test missing data, counts, duplicate prevention and membership. | Planned |
+| 4 | 2026-12-07 | Complete the integrated workflow, console verification and English Design.md; audit required cases, run final build/tests, verify a clean extraction, tag and push the final version, and package the ZIP with Git history. | Planned |
 
-Future rows are plans, not completed work. Each day's commit and push records work actually performed that day. The final schedule and late-submission acceptance are subject to the instructor's extension arrangements.
+The original schedule was revised on 7 December to four main development checkpoints, including the previous session. Future rows are plans, not completed work. Each commit and push records work actually performed at that time. The inherited Part A and schedule-update commits remain in the history, so the total number of commits exceeds four. Late-submission acceptance is subject to the instructor's extension arrangements.
 
 ## Implementation Progress
 
@@ -58,7 +59,7 @@ Future rows are plans, not completed work. Each day's commit and push records wo
 - Test interactions across the catalogue, shopping list, cooking plan, removal history and instruction queue.
 - Build all three projects with zero warnings and errors. Verify the console workflow using the supplied dataset of 670 recipes.
 
-All Part A requirements are implemented. The title-search method is implemented in Day 1; other Part B methods retain the supplied placeholders. `Design.md` remains the template until the design-writing stage.
+All Part A requirements and both Part B searches are implemented. The protein report and saved-recipe methods retain the supplied placeholders. `Design.md` remains the template until the design-writing stage.
 
 ## Development Checkpoints
 
@@ -106,7 +107,7 @@ Generated `bin`, `obj`, test results and temporary IDE files are excluded from G
 
 ## Development Version and Git History
 
-The Part A baseline is identified by `part-a-final-en`. Day 1 is marked by `week-day-1`. The inherited November commits belong to Part A. To inspect the new redevelopment only, run:
+The Part A baseline is identified by `part-a-final-en`. The first checkpoint retains its original `week-day-1` tag. The inherited November commits belong to Part A. To inspect the new redevelopment only, run:
 
 ```powershell
 git log --oneline --date=iso-strict --format="%h %ad %s"
@@ -114,9 +115,9 @@ git log part-a-final-en..HEAD --oneline
 git show week-day-1 --stat
 ```
 
-Final submission packaging is planned for Day 3, 9 December 2026. The final ZIP should include the hidden `.git` directory, source files, project files, tests, data, English documentation and repository links, excluding `bin` and `obj`. No final ZIP for this redevelopment has been produced yet.
+Final submission packaging is planned for checkpoint 4. The final ZIP should include the hidden `.git` directory, source files, project files, tests, data, English documentation and repository links, excluding `bin` and `obj`. No final ZIP for this redevelopment has been produced yet.
 
 ## AI Acknowledgement
 
-I used OpenAI Codex to help interpret requirements, implement the Day 1 title search, write its tests and edit the English documentation. This statement records the assistance actually provided; future planned work has not yet been completed.
+I used OpenAI Codex to help interpret requirements, implement the title and ingredient searches, write their tests and edit the English documentation. This statement records the assistance actually provided; future planned work has not yet been completed.
 
