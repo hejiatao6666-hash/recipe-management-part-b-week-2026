@@ -4,24 +4,32 @@ Target framework: .NET 10. Test framework: xUnit.
 
 Repository: https://github.com/hejiatao6666-hash/recipe-management-part-b-week-2026
 
-## Current Progress
+## 当前进度
 
-This separate project starts from the completed Part A version at `part-a-final-en`. The previously completed Part B project remains a separate version. This repository records a new redevelopment from 7 December 2026, following the student's confirmation that the instructor allowed an extension. It does not claim that the new work took place earlier.
+本仓库从已完成的 Part A 标签 `part-a-final-en` 开始，保留原有历史和 56 项测试。12 月 7 日已完成标题搜索和配料搜索。此前另一仓库中的 Part B 完成版属于另一版本，不代表本仓库已经完成。
 
-The first checkpoint implemented the LINQ title search. The second checkpoint adds LINQ ingredient search over the original ingredient strings. Both searches match partial text using `StringComparison.OrdinalIgnoreCase`, return each matching catalogue recipe once, and return all recipes for null, empty or whitespace-only queries. Results are returned as read-only lists. Ingredient matching uses `Any` so that several matching ingredients do not duplicate a recipe in the result.
+两项搜索使用 LINQ 和 `StringComparison.OrdinalIgnoreCase` 进行部分匹配；空白查询返回全部食谱，配料搜索检查原始字符串并且每份食谱只返回一次。12 月 8 日新增蛋白质报告，排除缺失营养对象或缺失蛋白质数值的食谱，保留蛋白质为零的食谱，按蛋白质降序返回最多指定数量的结果；数量不大于零时返回空结果。
 
-The 56 Part A tests and 11 title-search cases are retained. The second checkpoint adds 12 ingredient-search cases covering case variations, partial matches, no match, ingredient-only matching, duplicate matches, original-string preservation, blank queries, an empty catalogue and catalogue additions/removals. All 79 current test cases pass. The protein report and the four saved-recipe methods retain their supplied placeholders. This is a development checkpoint, not a complete Part B submission.
+当前共有 90 项测试：56 项 Part A、11 项标题搜索、12 项配料搜索及 11 项蛋白质报告测试。新增测试先在未实现的方法上复现失败，再验证实现后的结果。四个收藏方法仍为供应代码中的占位实现，`Design.md` 仍待完成。本版本是开发检查点，尚不能作为完整的 Part B 提交。
 
-## Four Development Checkpoints
+## 12 月 8—14 日开发安排
 
-| Checkpoint | Date | Work | Status |
+以下日期均为北京时间。学生已确认教师批准延期，并计划 12 月 14 日提交；最终允许提交的具体时刻以教师通知为准。原来的三天及四节点计划由本表替代，已有提交完整保留。
+
+| 日期 | 节点 | 本次应完成的工作 | 状态 |
 | --- | --- | --- | --- |
-| 1 | 2026-12-07 | Verify the Part A baseline; implement LINQ title search and tests. | Completed in the previous session |
-| 2 | 2026-12-07 | Implement LINQ ingredient search and tests. | Completed |
-| 3 | 2026-12-07 | Implement the highest-protein report and saved recipes; test missing data, counts, duplicate prevention and membership. | Planned |
-| 4 | 2026-12-07 | Complete the integrated workflow, console verification and English Design.md; audit required cases, run final build/tests, verify a clean extraction, tag and push the final version, and package the ZIP with Git history. | Planned |
+| 12 月 8 日 | 01 | 核对 Part A 继承关系、需求和评分标准；完成蛋白质报告及 11 项测试，重排七天计划。 | 已完成实现与验证 |
+| 12 月 8 日 | 02 | 独立核对真实 JSON 数据中的蛋白质排序、缺失值和菜单输出，记录可复核的运行结果。 | 待进行 |
+| 12 月 9 日 | 03、04、05 | 依次完成收藏添加与重复防护、成员检查与删除、收藏 ID 获取及相应测试。 | 待进行 |
+| 12 月 10 日 | 06、07、08 | 完成接口集成测试、食谱加载与 Part B 菜单演示、Part A 五种集合的完整交互流程。 | 待进行 |
+| 12 月 11 日 | 09、10 | 对照 B1—B5 审核测试遗漏；检查启动路径、数据缺失处理和三项目依赖，修复实际发现的问题。 | 待进行 |
+| 12 月 12 日 | 11、12 | 完成 Design.md 的集合选择、集成和复杂度说明；完成 README 的运行、测试及演示步骤。 | 待进行 |
+| 12 月 13 日 | 13、14、15 | 从无 bin/obj 的干净副本构建测试；在机房验证 SDK 和命令；演练包含 .git 的 ZIP 打包及解压检查。 | 待进行 |
+| 12 月 14 日 | 16、17 | 最终回归并记录结果；标识最终版本、核对远程、生成和验证提交 ZIP，实际上传并核对 Canvas 回执。 | 待进行 |
 
-The original schedule was revised on 7 December to four main development checkpoints, including the previous session. Future rows are plans, not completed work. Each commit and push records work actually performed at that time. The inherited Part A and schedule-update commits remain in the history, so the total number of commits exceeds four. Late-submission acceptance is subject to the instructor's extension arrangements.
+共安排 17 个工作节点，通常每天 2—3 次。每次只在完成实际改动或新增可复核的验证证据后提交并及时推送，不做空提交，不修改提交时间，不将计划写成已完成事项。同一天可分时段进行；节点根据实际问题调整，提交次数本身不是评分目标。功能与集成计划于 12 月 10 日完成，后续保留运行验证和修复时间。
+
+正式 Part B PDF 第 6、8、9 页限定了食谱项目范围，不要求性能实验或增长率图。Canvas 截图中的“完整游戏”“Phase 4”与此不一致；如教师另有明确补充要求，再据此调整。
 
 ## Implementation Progress
 
@@ -59,7 +67,7 @@ The original schedule was revised on 7 December to four main development checkpo
 - Test interactions across the catalogue, shopping list, cooking plan, removal history and instruction queue.
 - Build all three projects with zero warnings and errors. Verify the console workflow using the supplied dataset of 670 recipes.
 
-All Part A requirements and both Part B searches are implemented. The protein report and saved-recipe methods retain the supplied placeholders. `Design.md` remains the template until the design-writing stage.
+Part A、两项 Part B 搜索和蛋白质报告已实现。四个收藏方法仍为占位实现，`Design.md` 在说明文档阶段完成。
 
 ## Development Checkpoints
 
@@ -97,7 +105,9 @@ If the default Windows `dotnet` command cannot find an SDK installed in the user
 & "$env:USERPROFILE\.dotnet\dotnet.exe" build
 ```
 
-If a restricted local terminal reports access denied when the test host monitors its parent process, use the following temporary environment workaround. All tests still run:
+供应项目目标框架是 `net10.0`，需要 .NET 10 SDK。仅安装运行时不能编译和测试。先用 `dotnet --list-sdks` 检查当前终端实际选择的 SDK，再执行上述命令；机房环境尚待验证。
+
+受限自动化终端可能阻止测试宿主启动。应在普通终端重新验证，不能将“测试运行已中止”记为通过。本次使用正常 Windows 进程权限完成验证，命令保留此前针对测试父进程查询的本机参数：
 
 ```powershell
 dotnet test -p:_MSTestEnableParentProcessQuery=false
@@ -115,9 +125,9 @@ git log part-a-final-en..HEAD --oneline
 git show week-day-1 --stat
 ```
 
-Final submission packaging is planned for checkpoint 4. The final ZIP should include the hidden `.git` directory, source files, project files, tests, data, English documentation and repository links, excluding `bin` and `obj`. No final ZIP for this redevelopment has been produced yet.
+本仓库的最终打包安排在 12 月 14 日。ZIP 应包含隐藏的 `.git`、源代码、项目文件、测试、数据、README、Design 和仓库链接，排除 `bin`、`obj` 和临时测试输出。本次重新开发尚未生成最终提交 ZIP。
 
 ## AI Acknowledgement
 
-I used OpenAI Codex to help interpret requirements, implement the title and ingredient searches, write their tests and edit the English documentation. This statement records the assistance actually provided; future planned work has not yet been completed.
+AI 协助记录：使用 OpenAI Codex 查阅作业要求、实现标题搜索、配料搜索和蛋白质报告、编写对应测试、核对运行结果并更新说明及计划。学生于 2026 年 12 月 8 日确认，教师明确允许使用 AI，并要求忽略 PDF 第 4—5 页的禁止 AI 声明。本记录说明实际协助范围，不声称已经完成未来计划中的工作。
 

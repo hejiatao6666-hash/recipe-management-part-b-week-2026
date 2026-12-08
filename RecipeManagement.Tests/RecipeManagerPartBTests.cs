@@ -162,6 +162,93 @@ public sealed class RecipeManagerPartBTests
         Assert.Empty(manager.SearchByIngredient("PEACH"));
     }
 
+    [Theory]
+    [InlineData(1)]
+    [InlineData(2)]
+    [InlineData(3)]
+    public void GetHighestProteinRecipes_ReturnsRequestedRecipesInDescendingOrder(int count)
+    {
+        IRecipeManager manager = CreateProteinManager();
+
+        var matches = manager.GetHighestProteinRecipes(count);
+
+        Assert.Equal(new[] { 20, 30, 10 }.Take(count), matches.Select(recipe => recipe.Id));
+    }
+
+    [Fact]
+    public void GetHighestProteinRecipes_ExcludesMissingDataAndRetainsZeroProtein()
+    {
+        IRecipeManager manager = CreateProteinManager();
+
+        var matches = manager.GetHighestProteinRecipes(100);
+
+        Assert.Equal(new[] { 20, 30, 10, 60 }, matches.Select(recipe => recipe.Id));
+        Assert.All(matches, recipe => Assert.NotNull(recipe.Nutrition?.ProteinG));
+    }
+
+    [Theory]
+    [InlineData(0)]
+    [InlineData(-1)]
+    [InlineData(int.MinValue)]
+    public void GetHighestProteinRecipes_ReturnsEmptyForNonPositiveCount(int count)
+    {
+        Assert.Empty(CreateProteinManager().GetHighestProteinRecipes(count));
+    }
+
+    [Fact]
+    public void GetHighestProteinRecipes_HandlesEmptyCatalogue()
+    {
+        IRecipeManager manager = new RecipeManager(Array.Empty<Recipe>());
+
+        Assert.Empty(manager.GetHighestProteinRecipes(3));
+    }
+
+    [Fact]
+    public void GetHighestProteinRecipes_HandlesCatalogueWithOnlyMissingProtein()
+    {
+        Assert.Empty(CreateManager().GetHighestProteinRecipes(3));
+    }
+
+    [Fact]
+    public void GetHighestProteinRecipes_AllowsTiedValuesWithoutRequiringTieOrder()
+    {
+        IRecipeManager manager = new RecipeManager(new[]
+        {
+            new Recipe { Id = 1, Title = "First", Nutrition = new() { ProteinG = 20 } },
+            new Recipe { Id = 2, Title = "Second", Nutrition = new() { ProteinG = 20 } },
+            new Recipe { Id = 3, Title = "Third", Nutrition = new() { ProteinG = 5 } }
+        });
+
+        var matches = manager.GetHighestProteinRecipes(2);
+
+        Assert.Equal(new[] { 1, 2 }, matches.Select(recipe => recipe.Id).OrderBy(id => id));
+    }
+
+    [Fact]
+    public void GetHighestProteinRecipes_ReflectsCatalogueAdditionsAndRemovals()
+    {
+        IRecipeManager manager = CreateProteinManager();
+        var recipe = new Recipe { Id = 70, Title = "High protein", Nutrition = new() { ProteinG = 80 } };
+
+        Assert.True(manager.AddRecipe(recipe));
+        Assert.Same(recipe, Assert.Single(manager.GetHighestProteinRecipes(1)));
+        Assert.True(manager.RemoveRecipe(70));
+        Assert.Equal(20, Assert.Single(manager.GetHighestProteinRecipes(1)).Id);
+    }
+
+    private static IRecipeManager CreateProteinManager()
+    {
+        return new RecipeManager(new[]
+        {
+            new Recipe { Id = 10, Title = "Breakfast", Nutrition = new() { ProteinG = 12 } },
+            new Recipe { Id = 20, Title = "Chicken", Nutrition = new() { ProteinG = 40 } },
+            new Recipe { Id = 30, Title = "Beans", Nutrition = new() { ProteinG = 25 } },
+            new Recipe { Id = 40, Title = "No nutrition" },
+            new Recipe { Id = 50, Title = "No protein value", Nutrition = new() },
+            new Recipe { Id = 60, Title = "Zero protein", Nutrition = new() { ProteinG = 0 } }
+        });
+    }
+
     private static IRecipeManager CreateManager()
     {
         return new RecipeManager(new[]

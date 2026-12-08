@@ -133,7 +133,11 @@ public sealed class RecipeManager : IRecipeManager
             .ToList().AsReadOnly();
 
     public IReadOnlyList<Recipe> GetHighestProteinRecipes(int count) =>
-        throw new NotImplementedException("Part B: implement GetHighestProteinRecipes.");
+        _recipes.Values
+            .Where(recipe => recipe.Nutrition?.ProteinG is not null)
+            .OrderByDescending(recipe => recipe.Nutrition!.ProteinG)
+            .Take(count)
+            .ToList().AsReadOnly();
 
     public bool AddSavedRecipe(int recipeId) =>
         throw new NotImplementedException("Part B: implement AddSavedRecipe.");
