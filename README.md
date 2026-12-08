@@ -12,6 +12,8 @@ Repository: https://github.com/hejiatao6666-hash/recipe-management-part-b-week-2
 
 当前共有 90 项测试：56 项 Part A、11 项标题搜索、12 项配料搜索及 11 项蛋白质报告测试。新增测试先在未实现的方法上复现失败，再验证实现后的结果。四个收藏方法仍为供应代码中的占位实现，`Design.md` 仍待完成。本版本是开发检查点，尚不能作为完整的 Part B 提交。
 
+12 月 9 日完成第二个节点的独立真实数据核对：670 条食谱中有 664 条蛋白质有效记录、6 条缺失记录及 4 条零值记录；10 组数量请求均与独立排序逐项一致。供应菜单的前三名、零或负数请求、非整数输入后的重试及正常退出均已实测。构建零警告、零错误，使用本机测试宿主参数后 90 项测试通过。详见[节点 02 验证记录](Verification/2026-12-09_节点02_蛋白质报告核验.md)。
+
 ## 12 月 8—14 日开发安排
 
 以下日期均为北京时间。学生已确认教师批准延期，并计划 12 月 14 日提交；最终允许提交的具体时刻以教师通知为准。原来的三天及四节点计划由本表替代，已有提交完整保留。
@@ -19,7 +21,7 @@ Repository: https://github.com/hejiatao6666-hash/recipe-management-part-b-week-2
 | 日期 | 节点 | 本次应完成的工作 | 状态 |
 | --- | --- | --- | --- |
 | 12 月 8 日 | 01 | 核对 Part A 继承关系、需求和评分标准；完成蛋白质报告及 11 项测试，重排七天计划。 | 已完成实现与验证 |
-| 12 月 8 日 | 02 | 独立核对真实 JSON 数据中的蛋白质排序、缺失值和菜单输出，记录可复核的运行结果。 | 待进行 |
+| 12 月 9 日（由 8 日顺延） | 02 | 独立核对真实 JSON 数据中的蛋白质排序、缺失值和菜单输出，记录可复核的运行结果。 | 已完成 |
 | 12 月 9 日 | 03、04、05 | 依次完成收藏添加与重复防护、成员检查与删除、收藏 ID 获取及相应测试。 | 待进行 |
 | 12 月 10 日 | 06、07、08 | 完成接口集成测试、食谱加载与 Part B 菜单演示、Part A 五种集合的完整交互流程。 | 待进行 |
 | 12 月 11 日 | 09、10 | 对照 B1—B5 审核测试遗漏；检查启动路径、数据缺失处理和三项目依赖，修复实际发现的问题。 | 待进行 |
@@ -88,6 +90,7 @@ Earlier commit messages are retained in their original language. The summaries a
 - `RecipeManagement.Tests/RecipeManagerPartBTests.cs`: tests for Part B methods completed in this redevelopment.
 - `data/recipes.json`: the supplied recipe dataset.
 - `Design.md`: the Part B design template.
+- `Verification/2026-12-09_节点02_蛋白质报告核验.md`：独立数据核对、菜单实测及本机测试限制记录。
 
 ## Build, Test and Run
 
