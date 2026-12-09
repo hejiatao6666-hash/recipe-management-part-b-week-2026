@@ -98,6 +98,129 @@ public sealed class RecipeManagerSavedRecipeTests
         Assert.Equal("Chop carrot", manager.PeekNextInstruction());
     }
 
+    [Theory]
+    [InlineData(10)]
+    [InlineData(0)]
+    [InlineData(-1)]
+    [InlineData(99)]
+    public void IsRecipeSaved_ReturnsFalseForUnsavedId(int recipeId)
+    {
+        Assert.False(CreateManager().IsRecipeSaved(recipeId));
+    }
+
+    [Fact]
+    public void IsRecipeSaved_ChecksMembershipWithoutRemovingSavedRecipe()
+    {
+        IRecipeManager manager = CreateManager();
+        Assert.True(manager.AddSavedRecipe(10));
+
+        Assert.True(manager.IsRecipeSaved(10));
+        Assert.True(manager.IsRecipeSaved(10));
+        Assert.False(manager.IsRecipeSaved(20));
+        Assert.False(manager.AddSavedRecipe(10));
+    }
+
+    [Fact]
+    public void IsRecipeSaved_HandlesEmptyCatalogue()
+    {
+        IRecipeManager manager = new RecipeManager(Array.Empty<Recipe>());
+
+        Assert.False(manager.IsRecipeSaved(10));
+    }
+
+    [Fact]
+    public void IsRecipeSaved_UsesTheCurrentManagersSavedCollection()
+    {
+        IRecipeManager first = CreateManager();
+        IRecipeManager second = CreateManager();
+        Assert.True(first.AddSavedRecipe(10));
+
+        Assert.True(first.IsRecipeSaved(10));
+        Assert.False(second.IsRecipeSaved(10));
+    }
+
+    [Theory]
+    [InlineData(10)]
+    [InlineData(0)]
+    [InlineData(-1)]
+    [InlineData(99)]
+    public void RemoveSavedRecipe_ReturnsFalseForUnsavedId(int recipeId)
+    {
+        IRecipeManager manager = CreateManager();
+        Assert.True(manager.AddSavedRecipe(20));
+
+        Assert.False(manager.RemoveSavedRecipe(recipeId));
+        Assert.True(manager.IsRecipeSaved(20));
+    }
+
+    [Fact]
+    public void RemoveSavedRecipe_HandlesEmptyCatalogue()
+    {
+        IRecipeManager manager = new RecipeManager(Array.Empty<Recipe>());
+
+        Assert.False(manager.RemoveSavedRecipe(10));
+    }
+
+    [Fact]
+    public void RemoveSavedRecipe_RemovesOnlyRequestedIdAndAllowsSavingAgain()
+    {
+        IRecipeManager manager = CreateManager();
+        Assert.True(manager.AddSavedRecipe(10));
+        Assert.True(manager.AddSavedRecipe(20));
+
+        Assert.True(manager.RemoveSavedRecipe(10));
+        Assert.False(manager.IsRecipeSaved(10));
+        Assert.True(manager.IsRecipeSaved(20));
+        Assert.False(manager.RemoveSavedRecipe(10));
+        Assert.True(manager.AddSavedRecipe(10));
+        Assert.True(manager.IsRecipeSaved(10));
+        Assert.True(manager.RemoveSavedRecipe(20));
+        Assert.False(manager.IsRecipeSaved(20));
+        Assert.True(manager.IsRecipeSaved(10));
+    }
+
+    [Fact]
+    public void RemoveSavedRecipe_DoesNotChangeAnotherManagersSavedCollection()
+    {
+        IRecipeManager first = CreateManager();
+        IRecipeManager second = CreateManager();
+        Assert.True(first.AddSavedRecipe(10));
+        Assert.True(second.AddSavedRecipe(10));
+
+        Assert.True(first.RemoveSavedRecipe(10));
+
+        Assert.False(first.IsRecipeSaved(10));
+        Assert.True(second.IsRecipeSaved(10));
+    }
+
+    [Fact]
+    public void RemoveSavedRecipe_PreservesCatalogueAndExistingPartAState()
+    {
+        IRecipeManager manager = CreateManager();
+        Recipe recipe = manager.FindRecipe(10)!;
+        Assert.Equal(2, manager.AddIngredientsToShoppingList(10));
+        Assert.True(manager.AddRecipeToCookingPlan(20));
+        Assert.True(manager.RemoveRecipeFromCookingPlan(20));
+        Assert.True(manager.AddRecipeToCookingPlan(10));
+        Assert.True(manager.StartCooking(10));
+        Assert.True(manager.AddSavedRecipe(10));
+
+        Assert.True(manager.RemoveSavedRecipe(10));
+
+        Assert.False(manager.IsRecipeSaved(10));
+        Assert.Equal(2, manager.RecipeCount);
+        Assert.Same(recipe, manager.FindRecipe(10));
+        Assert.Equal(new[] { 10, 20 }, manager.SearchByTitle("").Select(item => item.Id).OrderBy(id => id));
+        Assert.Equal(2, manager.ShoppingItemCount);
+        Assert.Equal(new[] { "1 carrot", "500 ml water" }, manager.GetShoppingList());
+        Assert.Equal(1, manager.CookingPlanCount);
+        Assert.Equal(new[] { 10 }, manager.GetCookingPlan());
+        Assert.Equal(1, manager.RemovedRecipeCount);
+        Assert.Equal(20, manager.PeekLastRemovedRecipe());
+        Assert.Equal(2, manager.PendingInstructionCount);
+        Assert.Equal("Chop carrot", manager.PeekNextInstruction());
+    }
+
     private static IRecipeManager CreateManager() =>
         new RecipeManager(new[]
         {

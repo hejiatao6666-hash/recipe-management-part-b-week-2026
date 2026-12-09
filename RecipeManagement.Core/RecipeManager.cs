@@ -144,10 +144,10 @@ public sealed class RecipeManager : IRecipeManager
         _recipes.ContainsKey(recipeId) && _savedRecipes.Add(recipeId);
 
     public bool RemoveSavedRecipe(int recipeId) =>
-        throw new NotImplementedException("Part B: implement RemoveSavedRecipe.");
+        _savedRecipes.Remove(recipeId);
 
     public bool IsRecipeSaved(int recipeId) =>
-        throw new NotImplementedException("Part B: implement IsRecipeSaved.");
+        _savedRecipes.Contains(recipeId);
 
     public IReadOnlyList<int> GetSavedRecipes() =>
         throw new NotImplementedException("Part B: implement GetSavedRecipes.");
