@@ -1,0 +1,113 @@
+using RecipeManagement.Core;
+
+namespace RecipeManagement.Tests;
+
+public sealed class RecipeManagerSavedRecipeTests
+{
+    [Fact]
+    public void AddSavedRecipe_AcceptsExistingRecipeAndRejectsDuplicate()
+    {
+        IRecipeManager manager = CreateManager();
+
+        Assert.True(manager.AddSavedRecipe(10));
+        Assert.False(manager.AddSavedRecipe(10));
+    }
+
+    [Fact]
+    public void AddSavedRecipe_SavesDifferentRecipesIndependently()
+    {
+        IRecipeManager manager = CreateManager();
+
+        Assert.True(manager.AddSavedRecipe(10));
+        Assert.True(manager.AddSavedRecipe(20));
+        Assert.False(manager.AddSavedRecipe(10));
+        Assert.False(manager.AddSavedRecipe(20));
+    }
+
+    [Theory]
+    [InlineData(0)]
+    [InlineData(-1)]
+    [InlineData(99)]
+    public void AddSavedRecipe_RejectsMissingId(int recipeId)
+    {
+        Assert.False(CreateManager().AddSavedRecipe(recipeId));
+    }
+
+    [Fact]
+    public void AddSavedRecipe_RejectsIdInEmptyCatalogue()
+    {
+        IRecipeManager manager = new RecipeManager(Array.Empty<Recipe>());
+
+        Assert.False(manager.AddSavedRecipe(10));
+    }
+
+    [Fact]
+    public void AddSavedRecipe_AcceptsPreviouslyMissingIdAfterCatalogueAddition()
+    {
+        IRecipeManager manager = CreateManager();
+
+        Assert.False(manager.AddSavedRecipe(30));
+        Assert.True(manager.AddRecipe(new Recipe { Id = 30, Title = "Fruit salad" }));
+        Assert.True(manager.AddSavedRecipe(30));
+        Assert.False(manager.AddSavedRecipe(30));
+    }
+
+    [Fact]
+    public void AddSavedRecipe_RejectsRecipeRemovedBeforeSaving()
+    {
+        IRecipeManager manager = CreateManager();
+
+        Assert.True(manager.RemoveRecipe(10));
+        Assert.False(manager.AddSavedRecipe(10));
+    }
+
+    [Fact]
+    public void AddSavedRecipe_KeepsSavedStateSeparateForEachManager()
+    {
+        IRecipeManager first = CreateManager();
+        IRecipeManager second = CreateManager();
+
+        Assert.True(first.AddSavedRecipe(10));
+        Assert.True(second.AddSavedRecipe(10));
+        Assert.False(first.AddSavedRecipe(10));
+        Assert.False(second.AddSavedRecipe(10));
+    }
+
+    [Fact]
+    public void AddSavedRecipe_PreservesExistingPartAState()
+    {
+        IRecipeManager manager = CreateManager();
+        Assert.Equal(2, manager.AddIngredientsToShoppingList(10));
+        Assert.True(manager.AddRecipeToCookingPlan(10));
+        Assert.True(manager.RemoveRecipeFromCookingPlan(10));
+        Assert.True(manager.AddRecipeToCookingPlan(20));
+        Assert.True(manager.StartCooking(10));
+
+        Assert.True(manager.AddSavedRecipe(10));
+        Assert.False(manager.AddSavedRecipe(10));
+
+        Assert.Equal(2, manager.RecipeCount);
+        Assert.Equal(new[] { 10, 20 }, manager.SearchByTitle("").Select(recipe => recipe.Id).OrderBy(id => id));
+        Assert.Equal(2, manager.ShoppingItemCount);
+        Assert.Equal(new[] { "1 carrot", "500 ml water" }, manager.GetShoppingList());
+        Assert.Equal(1, manager.CookingPlanCount);
+        Assert.Equal(new[] { 20 }, manager.GetCookingPlan());
+        Assert.Equal(1, manager.RemovedRecipeCount);
+        Assert.Equal(10, manager.PeekLastRemovedRecipe());
+        Assert.Equal(2, manager.PendingInstructionCount);
+        Assert.Equal("Chop carrot", manager.PeekNextInstruction());
+    }
+
+    private static IRecipeManager CreateManager() =>
+        new RecipeManager(new[]
+        {
+            new Recipe
+            {
+                Id = 10,
+                Title = "Vegetable soup",
+                Ingredients = new() { "1 carrot", "500 ml water" },
+                Instructions = new() { "Chop carrot", "Simmer" }
+            },
+            new Recipe { Id = 20, Title = "Rice bowl" }
+        });
+}
