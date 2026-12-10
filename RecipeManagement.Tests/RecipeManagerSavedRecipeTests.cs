@@ -221,6 +221,93 @@ public sealed class RecipeManagerSavedRecipeTests
         Assert.Equal("Chop carrot", manager.PeekNextInstruction());
     }
 
+    [Fact]
+    public void GetSavedRecipes_ReturnsEmptyBeforeSaving()
+    {
+        Assert.Empty(CreateManager().GetSavedRecipes());
+    }
+
+    [Fact]
+    public void GetSavedRecipes_HandlesEmptyCatalogue()
+    {
+        IRecipeManager manager = new RecipeManager(Array.Empty<Recipe>());
+
+        Assert.Empty(manager.GetSavedRecipes());
+    }
+
+    [Fact]
+    public void GetSavedRecipes_ReturnsEachSavedIdOnceWithoutRequiringOrder()
+    {
+        IRecipeManager manager = CreateManager();
+        Assert.True(manager.AddSavedRecipe(20));
+        Assert.True(manager.AddSavedRecipe(10));
+        Assert.False(manager.AddSavedRecipe(10));
+        Assert.False(manager.AddSavedRecipe(99));
+
+        Assert.Equal(new[] { 10, 20 }, manager.GetSavedRecipes().OrderBy(id => id));
+    }
+
+    [Fact]
+    public void GetSavedRecipes_ReflectsRemovalResavingAndRemovingAll()
+    {
+        IRecipeManager manager = CreateManager();
+        Assert.True(manager.AddSavedRecipe(10));
+        Assert.True(manager.AddSavedRecipe(20));
+        Assert.True(manager.RemoveSavedRecipe(10));
+        Assert.Equal(new[] { 20 }, manager.GetSavedRecipes());
+        Assert.True(manager.AddSavedRecipe(10));
+        Assert.Equal(new[] { 10, 20 }, manager.GetSavedRecipes().OrderBy(id => id));
+        Assert.True(manager.RemoveSavedRecipe(10));
+        Assert.True(manager.RemoveSavedRecipe(20));
+
+        Assert.Empty(manager.GetSavedRecipes());
+    }
+
+    [Fact]
+    public void GetSavedRecipes_ReturnedListCannotChangeSavedMembership()
+    {
+        IRecipeManager manager = CreateManager();
+        Assert.True(manager.AddSavedRecipe(10));
+        Assert.True(manager.AddSavedRecipe(20));
+        IReadOnlyList<int> saved = manager.GetSavedRecipes();
+        IList<int> list = Assert.IsAssignableFrom<IList<int>>(saved);
+
+        Assert.True(list.IsReadOnly);
+        Assert.Throws<NotSupportedException>(() => list.Add(99));
+        Assert.Throws<NotSupportedException>(() => list[0] = 99);
+        Assert.Throws<NotSupportedException>(() => list.Clear());
+
+        Assert.True(manager.IsRecipeSaved(10));
+        Assert.True(manager.IsRecipeSaved(20));
+        Assert.False(manager.IsRecipeSaved(99));
+        Assert.Equal(new[] { 10, 20 }, manager.GetSavedRecipes().OrderBy(id => id));
+    }
+
+    [Fact]
+    public void GetSavedRecipes_PreviousResultRemainsUnchangedAfterSavedCollectionChanges()
+    {
+        IRecipeManager manager = CreateManager();
+        Assert.True(manager.AddSavedRecipe(10));
+        IReadOnlyList<int> previous = manager.GetSavedRecipes();
+        Assert.True(manager.RemoveSavedRecipe(10));
+        Assert.True(manager.AddSavedRecipe(20));
+
+        Assert.Equal(new[] { 10 }, previous);
+        Assert.Equal(new[] { 20 }, manager.GetSavedRecipes());
+    }
+
+    [Fact]
+    public void GetSavedRecipes_ReturnsOnlyTheCurrentManagersSavedIds()
+    {
+        IRecipeManager first = CreateManager();
+        IRecipeManager second = CreateManager();
+        Assert.True(first.AddSavedRecipe(10));
+        Assert.True(second.AddSavedRecipe(20));
+
+        Assert.Equal(new[] { 10 }, first.GetSavedRecipes());
+        Assert.Equal(new[] { 20 }, second.GetSavedRecipes());
+    }
+
     private static IRecipeManager CreateManager() =>
         new RecipeManager(new[]
         {

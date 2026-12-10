@@ -150,5 +150,5 @@ public sealed class RecipeManager : IRecipeManager
         _savedRecipes.Contains(recipeId);
 
     public IReadOnlyList<int> GetSavedRecipes() =>
-        throw new NotImplementedException("Part B: implement GetSavedRecipes.");
+        _savedRecipes.ToList().AsReadOnly();
 }

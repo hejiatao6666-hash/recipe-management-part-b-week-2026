@@ -10,7 +10,7 @@ Repository: https://github.com/hejiatao6666-hash/recipe-management-part-b-week-2
 
 两项搜索使用 LINQ 和 `StringComparison.OrdinalIgnoreCase` 进行部分匹配；空白查询返回全部食谱，配料搜索检查原始字符串并且每份食谱只返回一次。12 月 8 日新增蛋白质报告，排除缺失营养对象或缺失蛋白质数值的食谱，保留蛋白质为零的食谱，按蛋白质降序返回最多指定数量的结果；数量不大于零时返回空结果。
 
-当前共有 115 项测试：56 项 Part A、11 项标题搜索、12 项配料搜索、11 项蛋白质报告及 25 项收藏测试。新增测试先在未实现的方法上复现失败，再验证实现后的结果。收藏添加、成员检查和删除已完成；收藏 ID 获取仍为占位实现，`Design.md` 仍待完成。本版本是开发检查点，尚不能作为完整的 Part B 提交。
+当前共有 122 项测试：56 项 Part A、11 项标题搜索、12 项配料搜索、11 项蛋白质报告及 32 项收藏测试。新增测试先在未实现的方法上复现失败，再验证实现后的结果。七个 Part B API 方法均已实现；整体集成验收和 `Design.md` 仍待完成。本版本是开发检查点，尚不能作为完整的 Part B 提交。
 
 12 月 9 日完成第二个节点的独立真实数据核对：670 条食谱中有 664 条蛋白质有效记录、6 条缺失记录及 4 条零值记录；10 组数量请求均与独立排序逐项一致。供应菜单的前三名、零或负数请求、非整数输入后的重试及正常退出均已实测。构建零警告、零错误，使用本机测试宿主参数后 90 项测试通过。详见[节点 02 验证记录](Verification/2026-12-09_节点02_蛋白质报告核验.md)。
 
@@ -20,7 +20,13 @@ Repository: https://github.com/hejiatao6666-hash/recipe-management-part-b-week-2
 
 12 月 10 日完成第四个节点：`IsRecipeSaved` 使用同一个私有 HashSet 的 `Contains` 检查成员，`RemoveSavedRecipe` 通过 `Remove` 的返回值区分成功删除与未收藏。新增 15 项测试覆盖未收藏或不存在的 ID、空目录、检查不改变状态、实例隔离、删除后不再收藏、重复删除、保留其他收藏、重新收藏及 Part A 状态保持。15 项新增测试先在占位实现上全部失败，实现后全量 115 项通过、零失败、零跳过，构建零警告、零错误，使用此前记录的本机测试宿主参数。
 
-第四节点的供应菜单实测加载 670 条食谱：菜单 21 检查 ID 398 初始未收藏；菜单 18 保存后检查为已收藏；菜单 19 删除成功，再检查为未收藏，重复删除被拒绝；再次保存成功；检查缺失 ID 999999 返回未收藏。菜单 0 正常退出。收藏 ID 列表将在第五节点实现。
+第四节点的供应菜单实测加载 670 条食谱：菜单 21 检查 ID 398 初始未收藏；菜单 18 保存后检查为已收藏；菜单 19 删除成功，再检查为未收藏，重复删除被拒绝；再次保存成功；检查缺失 ID 999999 返回未收藏。菜单 0 正常退出。该节点结束时，收藏 ID 列表仍待实现。
+
+12 月 10 日完成第五个节点：`GetSavedRecipes` 将 HashSet 中的 ID 复制成列表，再返回只读包装。调用者不能通过返回值添加、替换或清空内部收藏；已经返回的快照不会随之后的收藏变动而改变。输出顺序不作保证。该方法的时间和额外空间成本均为 O(s)，s 为当前收藏数量。
+
+第五节点新增 7 项测试覆盖初始空列表、空目录、唯一 ID、删除与重新添加后的列表、返回值修改保护、快照独立及不同实例的列表隔离。7 项测试先在占位实现上全部失败，实现后全量 122 项通过、零失败、零跳过，构建零警告、零错误，使用此前记录的本机测试宿主参数。
+
+第五节点的供应菜单实测加载 670 条食谱：菜单 20 初始显示 `No saved recipes.`；保存 ID 398 和 594 后，再次保存 398 被拒绝，列表各显示一次；删除 398 后列表只显示 594，删除 594 后列表恢复为空。菜单 0 正常退出。
 
 ## 12 月 8—14 日开发安排
 
@@ -32,7 +38,7 @@ Repository: https://github.com/hejiatao6666-hash/recipe-management-part-b-week-2
 | 12 月 9 日（由 8 日顺延） | 02 | 独立核对真实 JSON 数据中的蛋白质排序、缺失值和菜单输出，记录可复核的运行结果。 | 已完成 |
 | 12 月 9 日 | 03 | 完成收藏添加与重复防护，新增 10 项测试并验证供应菜单。 | 已完成 |
 | 12 月 10 日（由 9 日顺延） | 04 | 完成收藏成员检查与删除，新增 15 项测试并实测菜单状态变化。 | 已完成 |
-| 12 月 10 日 | 05 | 完成收藏 ID 获取及相应测试。 | 待进行 |
+| 12 月 10 日 | 05 | 完成收藏 ID 获取和只读快照保护，新增 7 项测试并实测菜单列表变化。 | 已完成 |
 | 12 月 10 日 | 06、07、08 | 完成接口集成测试、食谱加载与 Part B 菜单演示、Part A 五种集合的完整交互流程。 | 待进行 |
 | 12 月 11 日 | 09、10 | 对照 B1—B5 审核测试遗漏；检查启动路径、数据缺失处理和三项目依赖，修复实际发现的问题。 | 待进行 |
 | 12 月 12 日 | 11、12 | 完成 Design.md 的集合选择、集成和复杂度说明；完成 README 的运行、测试及演示步骤。 | 待进行 |
@@ -79,7 +85,7 @@ Repository: https://github.com/hejiatao6666-hash/recipe-management-part-b-week-2
 - Test interactions across the catalogue, shopping list, cooking plan, removal history and instruction queue.
 - Build all three projects with zero warnings and errors. Verify the console workflow using the supplied dataset of 670 recipes.
 
-Part A、两项 Part B 搜索、蛋白质报告、收藏添加、成员检查和删除已实现。收藏 ID 获取仍为占位实现，`Design.md` 在说明文档阶段完成。
+Part A 与七个 Part B API 方法均已实现，Core 中已无占位异常。下一阶段继续整体集成测试和运行验收，`Design.md` 在说明文档阶段完成。
 
 ## Development Checkpoints
 
@@ -98,7 +104,7 @@ Earlier commit messages are retained in their original language. The summaries a
 - `RecipeManagement.Core`: the supplied models, loader and interface, together with the Part A implementation of `RecipeManager`.
 - `RecipeManagement.Tests`: xUnit tests; references Core.
 - `RecipeManagement.Tests/RecipeManagerPartBTests.cs`: tests for Part B methods completed in this redevelopment.
-- `RecipeManagement.Tests/RecipeManagerSavedRecipeTests.cs`：收藏功能的测试，目前包含 10 项添加、7 项成员检查和 8 项删除测试。
+- `RecipeManagement.Tests/RecipeManagerSavedRecipeTests.cs`：收藏功能的测试，目前包含 10 项添加、7 项成员检查、8 项删除和 7 项列表测试。
 - `data/recipes.json`: the supplied recipe dataset.
 - `Design.md`: the Part B design template.
 - `Verification/2026-12-09_节点02_蛋白质报告核验.md`：独立数据核对、菜单实测及本机测试限制记录。
@@ -143,5 +149,5 @@ git show week-day-1 --stat
 
 ## AI Acknowledgement
 
-AI 协助记录：使用 OpenAI Codex 查阅作业要求、实现标题搜索、配料搜索、蛋白质报告、收藏添加、成员检查和删除、编写对应测试、核对运行结果并更新说明及计划。学生于 2026 年 12 月 8 日确认，教师明确允许使用 AI，并要求忽略 PDF 第 4—5 页的禁止 AI 声明。本记录说明实际协助范围，不声称已经完成未来计划中的工作。
+AI 协助记录：使用 OpenAI Codex 查阅作业要求、实现标题搜索、配料搜索、蛋白质报告、收藏添加、成员检查、删除和 ID 列表、编写对应测试、核对运行结果并更新说明及计划。学生于 2026 年 12 月 8 日确认，教师明确允许使用 AI，并要求忽略 PDF 第 4—5 页的禁止 AI 声明。本记录说明实际协助范围，不声称已经完成未来计划中的工作。
 
