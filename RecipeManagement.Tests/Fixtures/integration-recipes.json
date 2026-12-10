@@ -1,0 +1,14 @@
+{
+  "count": 3,
+  "recipes": [
+    {
+      "id": 7,
+      "title": "Lentil soup",
+      "ingredients": ["1 cup lentils", "lentil stock"],
+      "instructions": ["Rinse lentils", "Simmer"],
+      "nutrition": {"protein_g": 18.5}
+    },
+    {"id": 8, "title": "Missing nutrition", "nutrition": null},
+    {"id": 9, "title": "Missing protein", "nutrition": {"calories_kcal": 120}}
+  ]
+}

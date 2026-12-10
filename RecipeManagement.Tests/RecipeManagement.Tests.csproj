@@ -22,4 +22,8 @@
     <ProjectReference Include="..\RecipeManagement.Core\RecipeManagement.Core.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <None Update="Fixtures\integration-recipes.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
 </Project>
