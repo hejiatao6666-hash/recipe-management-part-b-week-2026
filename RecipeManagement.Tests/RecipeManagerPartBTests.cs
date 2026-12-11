@@ -73,6 +73,21 @@ public sealed class RecipeManagerPartBTests
         Assert.Empty(manager.SearchByTitle("peach"));
     }
 
+    [Fact]
+    public void SearchByTitle_KeepsDifferentRecipesWithTheSameTitle()
+    {
+        IRecipeManager manager = new RecipeManager(new[]
+        {
+            new Recipe { Id = 1, Title = "Apple salad" },
+            new Recipe { Id = 2, Title = "Apple salad" },
+            new Recipe { Id = 3, Title = "Rice bowl" }
+        });
+
+        var matches = manager.SearchByTitle("APPLE");
+
+        Assert.Equal(new[] { 1, 2 }, matches.Select(recipe => recipe.Id).OrderBy(id => id));
+    }
+
     [Theory]
     [InlineData("chicken")]
     [InlineData("CHICKEN")]
@@ -146,6 +161,21 @@ public sealed class RecipeManagerPartBTests
     }
 
     [Fact]
+    public void SearchByIngredient_SkipsEmptyIngredientListsForNonBlankQuery()
+    {
+        IRecipeManager manager = new RecipeManager(new[]
+        {
+            new Recipe { Id = 1, Title = "Apple without ingredient lines" },
+            new Recipe { Id = 2, Title = "Fruit salad", Ingredients = new() { "1 apple" } },
+            new Recipe { Id = 3, Title = "Another empty recipe", Ingredients = new() }
+        });
+
+        Recipe match = Assert.Single(manager.SearchByIngredient("APPLE"));
+
+        Assert.Equal(2, match.Id);
+    }
+
+    [Fact]
     public void SearchByIngredient_ReflectsCatalogueAdditionsAndRemovals()
     {
         IRecipeManager manager = CreateManager();
@@ -206,7 +236,13 @@ public sealed class RecipeManagerPartBTests
     [Fact]
     public void GetHighestProteinRecipes_HandlesCatalogueWithOnlyMissingProtein()
     {
-        Assert.Empty(CreateManager().GetHighestProteinRecipes(3));
+        IRecipeManager manager = new RecipeManager(new[]
+        {
+            new Recipe { Id = 1, Title = "No nutrition" },
+            new Recipe { Id = 2, Title = "No protein", Nutrition = new() { CaloriesKcal = 120 } }
+        });
+
+        Assert.Empty(manager.GetHighestProteinRecipes(3));
     }
 
     [Fact]
@@ -222,6 +258,22 @@ public sealed class RecipeManagerPartBTests
         var matches = manager.GetHighestProteinRecipes(2);
 
         Assert.Equal(new[] { 1, 2 }, matches.Select(recipe => recipe.Id).OrderBy(id => id));
+    }
+
+    [Fact]
+    public void GetHighestProteinRecipes_RespectsCountWhenHighestValuesAreTied()
+    {
+        IRecipeManager manager = new RecipeManager(new[]
+        {
+            new Recipe { Id = 1, Title = "Lower protein", Nutrition = new() { ProteinG = 5 } },
+            new Recipe { Id = 2, Title = "First highest", Nutrition = new() { ProteinG = 20 } },
+            new Recipe { Id = 3, Title = "Second highest", Nutrition = new() { ProteinG = 20 } }
+        });
+
+        Recipe match = Assert.Single(manager.GetHighestProteinRecipes(1));
+
+        Assert.Contains(match.Id, new[] { 2, 3 });
+        Assert.Equal(20.0, match.Nutrition!.ProteinG);
     }
 
     [Fact]
