@@ -40,6 +40,8 @@ Repository: https://github.com/hejiatao6666-hash/recipe-management-part-b-week-2
 
 12 月 11 日完成节点 09：逐项对应 B1—B5 的实现与测试断言，补充同名不同 ID、非空配料搜索跳过空列表、并列最高蛋白质截断三项用例，并强化全部记录缺失蛋白质的已有测试。全量 128 项通过、零失败、零跳过，构建零警告、零错误；TRX 分组结果已核对。本次未发现需要修改业务代码的缺陷。覆盖率收集器对已执行的代码报告零命中，因此不采用其百分比。详见[B1—B5 核查记录](Verification/2026-12-11_节点09_B1-B5测试核查.md)。
 
+12 月 12 日完成节点 10：验证仓库根目录的显式及默认数据路径、Application 目录默认启动、其他含空格目录通过显式项目路径启动，均加载 670 条食谱并正确输出最高蛋白质记录；缺失文件、无效 JSON、空 recipes 和重复 ID 均可回退到可操作的空目录并正常退出。核对三项目引用和数据复制，128 项测试通过，构建零警告、零错误。本次未修改业务或测试代码，详见[启动路径与依赖核查](Verification/2026-12-12_节点10_启动路径与依赖核查.md)。
+
 ## 12 月 8—14 日开发安排
 
 以下日期均为北京时间。学生已确认教师批准延期，并计划 12 月 14 日提交；最终允许提交的具体时刻以教师通知为准。原来的三天及四节点计划由本表替代，已有提交完整保留。
@@ -54,7 +56,7 @@ Repository: https://github.com/hejiatao6666-hash/recipe-management-part-b-week-2
 | 12 月 10 日 | 06 | 完成 3 项接口集成测试，覆盖 Part B 与 Part A 集合交互、目录变化和供应 JSON 加载。 | 已完成 |
 | 12 月 11 日（由 10 日顺延） | 07、08 | 在同次工作中完成真实数据整体菜单演示与 Part A 集合交互核验。 | 已完成 |
 | 12 月 11 日 | 09 | 对照 B1—B5 审核测试，新增 3 项边界用例并强化已有缺失值用例。 | 已完成 |
-| 12 月 11 日 | 10 | 检查启动路径、数据缺失处理和三项目依赖，修复实际发现的问题。 | 待进行 |
+| 12 月 12 日（由 11 日顺延） | 10 | 完成四种启动路径、四类加载失败回退和三项目依赖核查。 | 已完成 |
 | 12 月 12 日 | 11、12 | 完成 Design.md 的集合选择、集成和复杂度说明；完成 README 的运行、测试及演示步骤。 | 待进行 |
 | 12 月 13 日 | 13、14、15 | 从无 bin/obj 的干净副本构建测试；在机房验证 SDK 和命令；演练包含 .git 的 ZIP 打包及解压检查。 | 待进行 |
 | 12 月 14 日 | 16、17 | 最终回归并记录结果；标识最终版本、核对远程、生成和验证提交 ZIP，实际上传并核对 Canvas 回执。 | 待进行 |
@@ -126,6 +128,7 @@ Earlier commit messages are retained in their original language. The summaries a
 - `Verification/2026-12-09_节点02_蛋白质报告核验.md`：独立数据核对、菜单实测及本机测试限制记录。
 - `Verification/2026-12-11_节点07与08_真实数据菜单验收.md`：真实数据搜索、排行、收藏及 Part A 集合的整体菜单验收。
 - `Verification/2026-12-11_节点09_B1-B5测试核查.md`：功能要求与测试证据对照、边界补充和 TRX 分组结果。
+- `Verification/2026-12-12_节点10_启动路径与依赖核查.md`：不同工作目录启动、加载失败回退及项目依赖记录。
 
 ## Build, Test and Run
 
@@ -136,6 +139,8 @@ dotnet build
 dotnet test
 dotnet run --project RecipeManagement.Application -- data/recipes.json
 ```
+
+也可从仓库根目录运行 `dotnet run --project RecipeManagement.Application` 使用默认数据定位；在 Application 目录中可用 `dotnet run`。显式相对数据路径以当前终端目录为基准。启动后须确认菜单中有 670 条食谱，并实际执行搜索或报告；加载失败后供应程序会回退到空目录，该回退不代表数据加载成功。
 
 If the default Windows `dotnet` command cannot find an SDK installed in the user directory, use:
 
