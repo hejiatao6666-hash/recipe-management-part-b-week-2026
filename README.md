@@ -10,7 +10,7 @@ Repository: https://github.com/hejiatao6666-hash/recipe-management-part-b-week-2
 
 两项搜索使用 LINQ 和 `StringComparison.OrdinalIgnoreCase` 进行部分匹配；空白查询返回全部食谱，配料搜索检查原始字符串并且每份食谱只返回一次。12 月 8 日新增蛋白质报告，排除缺失营养对象或缺失蛋白质数值的食谱，保留蛋白质为零的食谱，按蛋白质降序返回最多指定数量的结果；数量不大于零时返回空结果。
 
-当前共有 128 项测试：56 项 Part A、12 项标题搜索、13 项配料搜索、12 项蛋白质报告、32 项收藏及 3 项集成测试。前五个节点的新增功能测试先在对应占位实现上复现失败，再验证实现后的结果；后续节点在已实现功能上增加集成和边界回归。七个 Part B API 方法、接口集成测试、本机真实数据整体菜单演示及 B1—B5 功能测试核查均已完成；`Design.md`、机房验证和最终交付验收仍待完成。本版本是开发检查点，尚不能作为完整的 Part B 提交。
+当前共有 128 项测试：56 项 Part A、12 项标题搜索、13 项配料搜索、12 项蛋白质报告、32 项收藏及 3 项集成测试。前五个节点的新增功能测试先在对应占位实现上复现失败，再验证实现后的结果；后续节点在已实现功能上增加集成和边界回归。七个 Part B API 方法、接口集成测试、本机真实数据整体菜单演示、B1—B5 功能测试核查和 `Design.md` 均已完成；最终 README 整理、机房验证和交付验收仍待完成。本版本是开发检查点，尚不能作为完整的 Part B 提交。
 
 12 月 9 日完成第二个节点的独立真实数据核对：670 条食谱中有 664 条蛋白质有效记录、6 条缺失记录及 4 条零值记录；10 组数量请求均与独立排序逐项一致。供应菜单的前三名、零或负数请求、非整数输入后的重试及正常退出均已实测。构建零警告、零错误，使用本机测试宿主参数后 90 项测试通过。详见[节点 02 验证记录](Verification/2026-12-09_节点02_蛋白质报告核验.md)。
 
@@ -42,6 +42,8 @@ Repository: https://github.com/hejiatao6666-hash/recipe-management-part-b-week-2
 
 12 月 12 日完成节点 10：验证仓库根目录的显式及默认数据路径、Application 目录默认启动、其他含空格目录通过显式项目路径启动，均加载 670 条食谱并正确输出最高蛋白质记录；缺失文件、无效 JSON、空 recipes 和重复 ID 均可回退到可操作的空目录并正常退出。核对三项目引用和数据复制，128 项测试通过，构建零警告、零错误。本次未修改业务或测试代码，详见[启动路径与依赖核查](Verification/2026-12-12_节点10_启动路径与依赖核查.md)。
 
+12 月 12 日完成节点 11：[Design.md](Design.md) 已填写集合选择、集成方式、基本复杂度三个要求部分。说明与当前私有 HashSet、目录检查、集合增删查、只读快照及 Part A 结构逐项对应；表格包含要求的五类操作和收藏增删成本，区分平均、摊还和最坏情况，并说明搜索复杂度的文本规模假设。本次只改文档，没有重新运行测试；最近一次同版本代码的验证为 128 项通过，构建零警告、零错误。
+
 ## 12 月 8—14 日开发安排
 
 以下日期均为北京时间。学生已确认教师批准延期，并计划 12 月 14 日提交；最终允许提交的具体时刻以教师通知为准。原来的三天及四节点计划由本表替代，已有提交完整保留。
@@ -57,7 +59,8 @@ Repository: https://github.com/hejiatao6666-hash/recipe-management-part-b-week-2
 | 12 月 11 日（由 10 日顺延） | 07、08 | 在同次工作中完成真实数据整体菜单演示与 Part A 集合交互核验。 | 已完成 |
 | 12 月 11 日 | 09 | 对照 B1—B5 审核测试，新增 3 项边界用例并强化已有缺失值用例。 | 已完成 |
 | 12 月 12 日（由 11 日顺延） | 10 | 完成四种启动路径、四类加载失败回退和三项目依赖核查。 | 已完成 |
-| 12 月 12 日 | 11、12 | 完成 Design.md 的集合选择、集成和复杂度说明；完成 README 的运行、测试及演示步骤。 | 待进行 |
+| 12 月 12 日 | 11 | 完成 Design.md 的集合选择、集成和复杂度说明，并与代码逐项核对。 | 已完成 |
+| 12 月 12 日 | 12 | 整理最终 README 的运行、测试及演示步骤。 | 待进行 |
 | 12 月 13 日 | 13、14、15 | 从无 bin/obj 的干净副本构建测试；在机房验证 SDK 和命令；演练包含 .git 的 ZIP 打包及解压检查。 | 待进行 |
 | 12 月 14 日 | 16、17 | 最终回归并记录结果；标识最终版本、核对远程、生成和验证提交 ZIP，实际上传并核对 Canvas 回执。 | 待进行 |
 
@@ -101,7 +104,7 @@ Repository: https://github.com/hejiatao6666-hash/recipe-management-part-b-week-2
 - Test interactions across the catalogue, shopping list, cooking plan, removal history and instruction queue.
 - Build all three projects with zero warnings and errors. Verify the console workflow using the supplied dataset of 670 recipes.
 
-Part A 与七个 Part B API 方法均已实现，Core 中已无占位异常，3 项接口集成测试已通过。下一阶段继续真实数据整体运行演示和交付验收，`Design.md` 在说明文档阶段完成。
+Part A 与七个 Part B API 方法均已实现，Core 中已无占位异常，接口集成、真实数据整体菜单和 Design.md 已完成。下一阶段整理最终 README 并继续干净副本、机房和交付验收。
 
 ## Development Checkpoints
 
@@ -124,7 +127,7 @@ Earlier commit messages are retained in their original language. The summaries a
 - `RecipeManagement.Tests/RecipeManagerIntegrationTests.cs`：3 项接口与加载器集成测试。
 - `RecipeManagement.Tests/Fixtures/integration-recipes.json`：测试自带的小型 JSON 样例，构建时复制到测试输出目录，须随源代码一同保留。
 - `data/recipes.json`: the supplied recipe dataset.
-- `Design.md`: the Part B design template.
+- `Design.md`：已完成的收藏集合选择、集成方式及基本复杂度说明。
 - `Verification/2026-12-09_节点02_蛋白质报告核验.md`：独立数据核对、菜单实测及本机测试限制记录。
 - `Verification/2026-12-11_节点07与08_真实数据菜单验收.md`：真实数据搜索、排行、收藏及 Part A 集合的整体菜单验收。
 - `Verification/2026-12-11_节点09_B1-B5测试核查.md`：功能要求与测试证据对照、边界补充和 TRX 分组结果。
@@ -172,5 +175,5 @@ git show week-day-1 --stat
 
 ## AI Acknowledgement
 
-AI 协助记录：使用 OpenAI Codex 查阅作业要求、实现标题搜索、配料搜索、蛋白质报告、收藏添加、成员检查、删除和 ID 列表、编写功能与集成测试及 JSON 样例、核对运行结果并更新说明及计划。学生于 2026 年 12 月 8 日确认，教师明确允许使用 AI，并要求忽略 PDF 第 4—5 页的禁止 AI 声明。本记录说明实际协助范围，不声称已经完成未来计划中的工作。
+AI 协助记录：使用 OpenAI Codex 查阅作业要求、实现标题搜索、配料搜索、蛋白质报告、收藏添加、成员检查、删除和 ID 列表、编写功能与集成测试及 JSON 样例、核对运行结果、完成 Design.md 并更新说明及计划。学生于 2026 年 12 月 8 日确认，教师明确允许使用 AI，并要求忽略 PDF 第 4—5 页的禁止 AI 声明。本记录说明实际协助范围，不声称已经完成未来计划中的工作。
 
