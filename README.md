@@ -4,7 +4,7 @@
 
 仓库：[recipe-management-part-b-week-2026](https://github.com/hejiatao6666-hash/recipe-management-part-b-week-2026)。Part A 起点为标签 `part-a-final-en`，原有历史和 56 项测试完整保留。
 
-截至 2026 年 12 月 14 日，功能、Design.md、本机集成测试、真实菜单演示、干净副本验证、包含 .git 的 ZIP 演练及本机最终回归已完成。学校机房验证及最终版本的 ZIP 核验仍待完成，当前尚未标识为最终提交版本。
+本次交付的源代码版本以标签 `part-b-final-20261214` 标识。功能、Design.md、本机集成测试、真实菜单演示、干净副本验证、包含 .git 的 ZIP 演练及本机最终回归已完成。最终 ZIP 的对应提交、SHA256 及解压验收结果记录在 ZIP 旁的《交付说明与验收结果.md》中；学校机房实测与 Canvas 上传回执仍需另行确认。
 
 ## 环境与首次运行
 
@@ -123,25 +123,28 @@ dotnet --list-sdks
 
 覆盖率收集器在本机曾对实际执行的代码报告零命中，未采用该百分比，不宣称已达到某个覆盖率。
 
-## Git 历史与提交状态
+## 最终版本与 Git 历史
 
 Part A 历史来自 11 月 5—8 日，Part B 本仓库从 12 月 7 日开始继续开发，随后按实际工作提交并推送。完整提交记录保留；早期标签 `week-day-1` 是历史检查点，不能当作当前最终版本。可运行：
 
 ```powershell
 git log --date=iso-strict --format="%h %ad %s"
 git log part-a-final-en..HEAD --oneline
+git rev-parse HEAD
+git rev-parse "part-b-final-20261214^{commit}"
 git status --short
+git fsck --full
 ```
 
 [远程提交历史](https://github.com/hejiatao6666-hash/recipe-management-part-b-week-2026/commits/main)。本机可运行和提交次数不能代替教师对渐进开发证据的认定。
 
-计划于 12 月 14 日提交，教师已批准延期，具体截止时刻以教师通知为准。当前待完成：
+最终 ZIP 中 HEAD 与 `part-b-final-20261214` 解析出的提交应一致，`git status --short` 在首次解压时应无输出。标签页面：[part-b-final-20261214](https://github.com/hejiatao6666-hash/recipe-management-part-b-week-2026/tree/part-b-final-20261214)。
 
-- 学校机房 SDK、普通 build/test/run 命令和业务演示。
-- 对最终版本生成并核验包含隐藏 `.git`、源代码、项目文件、测试及样例、主数据和文档的 ZIP；排除 bin、obj 和临时测试输出。打包与解压流程的演练已完成。
-- 明确的最终标签、远程版本对应及 Canvas 上传回执。
+交付 ZIP 包含隐藏 `.git`、源代码、解决方案、项目文件、测试及 JSON 样例、主数据、README、Design 和验证记录；排除 bin、obj、NuGet 缓存及临时测试输出。先完整解压，再按本文运行；不要只在压缩软件预览窗口中打开项目。最终 ZIP 的校验文件和交付说明放在 ZIP 同目录，便于核对包、标签及远程提交。
 
-本次重新开发尚未生成最终提交 ZIP 或最终 Part B 标签。开发过程详见 Git 和 Verification 记录；学校机房验证仍需真实环境，后续还需版本标识与最终 ZIP 核验。当前演练 ZIP 对应 c257857，后续提交不会自动写入旧包，不能直接将旧演练包作为最终版本提交。
+计划于 12 月 14 日提交，教师已批准延期，具体截止时刻以教师通知为准。学校机房的 SDK、普通 build/test/run 和实际菜单仍需真实环境确认；Canvas 上传成功及回执也需单独确认。生成交付包不等于已上传。
+
+最终版本定位及打包复核方法见[最终交付版本说明](Verification/2026-12-14_节点17_最终交付版本说明.md)。此前对应 c257857 的演练 ZIP，以及 12 月 6 日的旧包均不是本次最终交付包。最终标签创建后不改写已有历史；若需修复，应提交新版本并重新生成、核验交付包。
 
 ## AI 协助记录
 
